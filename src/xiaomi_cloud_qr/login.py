@@ -32,8 +32,10 @@ CODE_LIFETIME_MAX = 900
 class QrCode:
     """A QR code to approve in the Xiaomi Home app."""
 
+    content: str = field(repr=False)
+    """Text of the code, to draw it yourself."""
     image: bytes = field(repr=False)
-    """PNG image."""
+    """PNG image of the same code."""
     login_url: str = field(repr=False)
     """Page that signs in with a browser instead of scanning the code."""
     expires_in: float
@@ -130,7 +132,7 @@ class QrLogin:
         except (KeyError, TypeError, ValueError):
             lifetime = CODE_LIFETIME
         self._deadline = time.monotonic() + lifetime
-        return QrCode(image, login_url, lifetime)
+        return QrCode(code["loginUrl"], image, login_url, lifetime)
 
     async def _browser_url(self, url: str) -> str:
         """Resolve the link to the sign-in page instead of its JSON version."""

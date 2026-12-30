@@ -13,7 +13,8 @@ from xiaomi_cloud_qr import QrLogin, get_devices
 async with aiohttp.ClientSession() as session:
     login = QrLogin(session)
     code = await login.get_code()
-    # Show code.image (PNG), or open code.login_url in a browser
+    # Show code.image (PNG) or draw code.content as a QR code,
+    # or open code.login_url in a browser
     account = await login.wait()
     for device in await get_devices(session, account):
         print(device.name, device.model, device.host)

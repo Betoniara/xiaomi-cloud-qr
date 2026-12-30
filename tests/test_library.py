@@ -129,6 +129,7 @@ async def test_login(session):
     qr = QrLogin(session)
     code = await qr.get_code()
     assert code.image == b"PNG"
+    assert URL(code.content).path == "/login"
     assert URL(code.login_url).path_qs == "/signin?sid=x"
     assert code.expires_in == 300
     account = await qr.wait()
